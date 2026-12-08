@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import AppHeader from './components/AppHeader.vue'
 
 const currentPage = ref('home')
 const games = ref(['Fortnite', 'Minecraft', 'Roblox', 'Deadlock'])
@@ -30,23 +31,10 @@ function removeGame(index) {
 
 <template>
   <div class="min-h-screen bg-blue-50 px-5 py-8 text-blue-950">
-    <nav class="mb-10 flex justify-center gap-4">
-      <button
-        @click="currentPage = 'home'"
-        :class="currentPage === 'home' ? 'bg-blue-400 text-white' : 'bg-transparent text-blue-950'"
-        class="cursor-pointer rounded-lg px-6 py-3 hover:bg-blue-300"
-      >
-        Home
-      </button>
-
-      <button
-        @click="currentPage = 'library'"
-        :class="currentPage === 'library' ? 'bg-blue-400 text-white' : 'bg-transparent text-blue-950'"
-        class="cursor-pointer rounded-lg px-6 py-3 hover:bg-blue-300"
-      >
-        Library
-      </button>
-    </nav>
+    <AppHeader
+      :current-page="currentPage"
+      @change-page="currentPage = $event"
+    />
 
     <main class="flex justify-center">
       <section
