@@ -31,7 +31,7 @@ function removeGame(index) {
 </script>
 
 <template>
-  <div class="min-h-screen bg-blue-50 px-5 py-8 text-blue-950">
+  <div class="min-h-screen bg-slate-900 text-slate-50">
     <AppHeader
       :current-page="currentPage"
       @change-page="currentPage = $event"
