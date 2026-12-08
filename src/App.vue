@@ -1,32 +1,32 @@
 <script setup>
-import { ref } from 'vue'
-import AppHeader from './components/AppHeader.vue'
-import GamePicker from './components/GamePicker.vue'
+import { ref } from "vue";
+import AppHeader from "./components/AppHeader.vue";
+import GamePicker from "./components/GamePicker.vue";
 
-const currentPage = ref('home')
-const games = ref(['Fortnite', 'Minecraft', 'Roblox', 'Deadlock'])
-const newGame = ref('')
-const selectedGame = ref('')
+const currentPage = ref("home");
+const games = ref(["Fortnite", "Minecraft", "Roblox", "Deadlock"]);
+const newGame = ref("");
+const selectedGame = ref("");
 
 function pickGame() {
-  if (games.value.length === 0) return
+  if (games.value.length === 0) return;
 
-  const randomIndex = Math.floor(Math.random() * games.value.length)
-  selectedGame.value = games.value[randomIndex]
+  const randomIndex = Math.floor(Math.random() * games.value.length);
+  selectedGame.value = games.value[randomIndex];
 }
 
 function addGame() {
-  const name = newGame.value.trim()
+  const name = newGame.value.trim();
 
-  if (name !== '') {
-    games.value.push(name)
-    newGame.value = ''
+  if (name !== "") {
+    games.value.push(name);
+    newGame.value = "";
   }
 }
 
 function removeGame(index) {
-  games.value.splice(index, 1)
-  selectedGame.value = ''
+  games.value.splice(index, 1);
+  selectedGame.value = "";
 }
 </script>
 
@@ -37,13 +37,22 @@ function removeGame(index) {
       @change-page="currentPage = $event"
     />
 
-    <main class="flex justify-center">
-      <GamePicker
-        v-if="currentPage === 'home'"
-        :selected-game="selectedGame"
-        :game-count="games.length"
-        @pick-game="pickGame"
-      />
+    <main class="mx-auto max-w-6xl px-5 py-10">
+      <section v-if="currentPage === 'home'">
+        <p class="mb-2 font-medium text-sky-400">Your dashboard</p>
+
+        <h1 class="mb-3 text-4xl font-bold text-white">What Should We Play?</h1>
+
+        <p class="mb-8 text-slate-400">
+          Welcome back. Let your library make the decision for you.
+        </p>
+
+        <GamePicker
+          :selected-game="selectedGame"
+          :game-count="games.length"
+          @pick-game="pickGame"
+        />
+      </section>
 
       <section
         v-if="currentPage === 'library'"
@@ -52,7 +61,10 @@ function removeGame(index) {
         <h1 class="mb-4 text-3xl font-bold">Game Library</h1>
         <p>Add or remove games from your library.</p>
 
-        <form @submit.prevent="addGame" class="my-8 flex flex-col gap-3 sm:flex-row">
+        <form
+          @submit.prevent="addGame"
+          class="my-8 flex flex-col gap-3 sm:flex-row"
+        >
           <input
             v-model="newGame"
             type="text"
@@ -85,9 +97,7 @@ function removeGame(index) {
           </div>
         </div>
 
-        <p v-if="games.length === 0" class="mt-5">
-          Your library is empty.
-        </p>
+        <p v-if="games.length === 0" class="mt-5">Your library is empty.</p>
       </section>
     </main>
   </div>
