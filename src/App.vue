@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import AppHeader from './components/AppHeader.vue'
+import GamePicker from './components/GamePicker.vue'
 
 const currentPage = ref('home')
 const games = ref(['Fortnite', 'Minecraft', 'Roblox', 'Deadlock'])
@@ -37,25 +38,12 @@ function removeGame(index) {
     />
 
     <main class="flex justify-center">
-      <section
+      <GamePicker
         v-if="currentPage === 'home'"
-        class="w-full max-w-xl rounded-2xl bg-white p-10 text-center shadow-md"
-      >
-        <h1 class="mb-4 text-3xl font-bold">Random Game Picker</h1>
-        <p class="mb-8">Ready to find your next game?</p>
-
-        <button
-          @click="pickGame"
-          :disabled="games.length === 0"
-          class="cursor-pointer rounded-lg bg-blue-400 px-7 py-3 text-white hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          Pick a Game
-        </button>
-
-        <p v-if="selectedGame" class="mt-6 text-xl font-bold">
-          {{ selectedGame }}
-        </p>
-      </section>
+        :selected-game="selectedGame"
+        :game-count="games.length"
+        @pick-game="pickGame"
+      />
 
       <section
         v-if="currentPage === 'library'"
