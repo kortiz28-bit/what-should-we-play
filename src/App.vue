@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import AppHeader from "./components/AppHeader.vue";
 import GamePicker from "./components/GamePicker.vue";
+import LibrarySummary from "./components/LibrarySummary.vue";
 
 const currentPage = ref("home");
 const games = ref(["Fortnite", "Minecraft", "Roblox", "Deadlock"]);
@@ -47,11 +48,20 @@ function removeGame(index) {
           Welcome back. Let your library make the decision for you.
         </p>
 
-        <GamePicker
-          :selected-game="selectedGame"
-          :game-count="games.length"
-          @pick-game="pickGame"
-        />
+        <div class="grid gap-6 md:grid-cols-3">
+          <div class="md:col-span-2">
+            <GamePicker
+              :selected-game="selectedGame"
+              :game-count="games.length"
+              @pick-game="pickGame"
+            />
+          </div>
+
+          <LibrarySummary
+            :game-count="games.length"
+            @view-library="currentPage = 'library'"
+          />
+        </div>
       </section>
 
       <section
