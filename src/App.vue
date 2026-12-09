@@ -1,14 +1,30 @@
 <script setup>
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import AppHeader from "./components/AppHeader.vue";
 import GamePicker from "./components/GamePicker.vue";
 import LibrarySummary from "./components/LibrarySummary.vue";
 import GameCard from "./components/GameCard.vue";
 
 const currentPage = ref("home");
-const games = ref(["Fortnite", "Minecraft", "Roblox", "Deadlock"]);
+const games = ref(
+  JSON.parse(localStorage.getItem("games")) ?? [
+    "Fortnite",
+    "Minecraft",
+    "Roblox",
+    "Deadlock",
+  ],
+);
 const newGame = ref("");
 const showAddForm = ref(false);
+const selectedGame = ref("");
+
+watch(
+  games,
+  (updatedGames) => {
+    localStorage.setItem("games", JSON.stringify(updatedGames));
+  },
+  { deep: true },
+);
 
 function pickGame() {
   if (games.value.length === 0) return;
