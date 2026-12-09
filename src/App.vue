@@ -64,12 +64,14 @@ function removeGame(index) {
         </div>
       </section>
 
-      <section
-        v-if="currentPage === 'library'"
-        class="w-full max-w-xl rounded-2xl bg-white p-10 text-center shadow-md"
-      >
-        <h1 class="mb-4 text-3xl font-bold">Game Library</h1>
-        <p>Add or remove games from your library.</p>
+      <section v-else-if="currentPage === 'library'">
+        <p class="mb-2 font-medium text-sky-400">Your collection</p>
+
+        <h1 class="mb-3 text-4xl font-bold text-white">Game Library</h1>
+
+        <p class="mb-8 text-slate-400">
+          {{ games.length }} games in your rotation.
+        </p>
 
         <form
           @submit.prevent="addGame"
@@ -79,18 +81,18 @@ function removeGame(index) {
             v-model="newGame"
             type="text"
             placeholder="Enter game name"
-            class="min-w-0 flex-1 rounded-lg border border-slate-300 px-4 py-3"
+            class="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-800 px-4 py-3 text-white placeholder:text-slate-400"
           />
 
           <button
             type="submit"
-            class="cursor-pointer rounded-lg bg-blue-400 px-6 py-3 text-white hover:bg-blue-500"
+            class="cursor-pointer rounded-lg bg-blue-600 px-6 py-3 font-medium text-white hover:bg-blue-700"
           >
             Add Game
           </button>
         </form>
 
-        <div class="flex flex-col gap-3">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div
             v-for="(game, index) in games"
             :key="index"
