@@ -8,7 +8,7 @@ import GameCard from "./components/GameCard.vue";
 const currentPage = ref("home");
 const games = ref(["Fortnite", "Minecraft", "Roblox", "Deadlock"]);
 const newGame = ref("");
-const selectedGame = ref("");
+const showAddForm = ref(false);
 
 function pickGame() {
   if (games.value.length === 0) return;
@@ -66,6 +66,12 @@ function removeGame(index) {
       </section>
 
       <section v-else-if="currentPage === 'library'">
+        <button
+          @click="showAddForm = !showAddForm"
+          class="float-right mt-14 cursor-pointer rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700"
+        >
+          {{ showAddForm ? "× Close" : "+ Add Game" }}
+        </button>
         <p class="mb-2 font-medium text-sky-400">Your collection</p>
 
         <h1 class="mb-3 text-4xl font-bold text-white">Game Library</h1>
@@ -75,22 +81,51 @@ function removeGame(index) {
         </p>
 
         <form
+          v-if="showAddForm"
           @submit.prevent="addGame"
-          class="my-8 flex flex-col gap-3 sm:flex-row"
+          class="mb-8 rounded-2xl border border-slate-700 bg-slate-800 p-6"
         >
-          <input
-            v-model="newGame"
-            type="text"
-            placeholder="Enter game name"
-            class="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-800 px-4 py-3 text-white placeholder:text-slate-400"
-          />
+          <div class="mb-6 flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-bold text-white">Add a new game</h2>
+              <p class="mt-1 text-sm text-slate-400">
+                Enter a title to add it to your library.
+              </p>
+            </div>
 
-          <button
-            type="submit"
-            class="cursor-pointer rounded-lg bg-blue-600 px-6 py-3 font-medium text-white hover:bg-blue-700"
+            <button
+              type="button"
+              @click="showAddForm = false"
+              aria-label="Close add game form"
+              class="cursor-pointer text-slate-400 hover:text-white"
+            >
+              ×
+            </button>
+          </div>
+
+          <label
+            for="game-title"
+            class="mb-2 block text-xs font-semibold tracking-wider text-slate-400"
           >
-            Add Game
-          </button>
+            GAME TITLE
+          </label>
+
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <input
+              id="game-title"
+              v-model="newGame"
+              type="text"
+              placeholder="e.g. Hollow Knight"
+              class="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none focus:border-sky-400"
+            />
+
+            <button
+              type="submit"
+              class="cursor-pointer rounded-xl bg-blue-600 px-8 py-3 font-semibold text-white hover:bg-blue-700"
+            >
+              Add Game
+            </button>
+          </div>
         </form>
 
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
