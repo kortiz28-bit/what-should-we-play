@@ -55,18 +55,20 @@ function removeGame(index) {
       @change-page="currentPage = $event"
     />
 
-    <main class="mx-auto max-w-6xl px-5 py-10">
+    <main class="mx-auto max-w-7xl px-5 py-14">
       <section v-if="currentPage === 'home'">
         <p class="mb-2 font-medium text-sky-400">Your dashboard</p>
 
-        <h1 class="mb-3 text-4xl font-bold text-white">What Should We Play?</h1>
+        <h1 class="mb-3 text-5xl font-bold tracking-tight text-white">
+          What Should We Play?
+        </h1>
 
         <p class="mb-8 text-slate-400">
           Welcome back. Let your library make the decision for you.
         </p>
 
-        <div class="grid gap-6 md:grid-cols-3">
-          <div class="md:col-span-2">
+        <div class="grid gap-5 md:grid-cols-4">
+          <div class="md:col-span-3">
             <GamePicker
               :selected-game="selectedGame"
               :game-count="games.length"
