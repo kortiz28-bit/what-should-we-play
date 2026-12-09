@@ -3,6 +3,7 @@ import { ref } from "vue";
 import AppHeader from "./components/AppHeader.vue";
 import GamePicker from "./components/GamePicker.vue";
 import LibrarySummary from "./components/LibrarySummary.vue";
+import GameCard from "./components/GameCard.vue";
 
 const currentPage = ref("home");
 const games = ref(["Fortnite", "Minecraft", "Roblox", "Deadlock"]);
@@ -93,20 +94,12 @@ function removeGame(index) {
         </form>
 
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div
+          <GameCard
             v-for="(game, index) in games"
             :key="index"
-            class="flex items-center justify-between gap-3 rounded-lg bg-blue-50 p-3 text-left"
-          >
-            <span>{{ game }}</span>
-
-            <button
-              @click="removeGame(index)"
-              class="cursor-pointer rounded-lg bg-rose-400 px-4 py-2 text-white hover:bg-rose-500"
-            >
-              Remove
-            </button>
-          </div>
+            :game="game"
+            @remove-game="removeGame(index)"
+          />
         </div>
 
         <p v-if="games.length === 0" class="mt-5">Your library is empty.</p>
